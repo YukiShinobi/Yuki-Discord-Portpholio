@@ -1,0 +1,92 @@
+/* Keep native fragment navigation clear of the floating bar. */
+html { scroll-padding-top:88px; }
+body > #progress { position:fixed; z-index:60; background:linear-gradient(90deg,#88554e,#f5ded1); }
+body > nav { background:#1f1414d9; backdrop-filter:blur(22px) saturate(135%); }
+.navlinks a { display:inline-block; }
+.hero .gradient { display:inline-block; padding-inline-end:.1em; }
+.hero .lead { min-height:2.6em; }
+.orb-wrap { perspective:1050px; }
+.orb { position:relative; overflow:hidden; }
+.orb::after {
+  content:''; position:absolute; pointer-events:none; inset:0;
+  background:linear-gradient(115deg,transparent 35%,#ffebdf30 48%,transparent 65%);
+  translate:-110% 0;
+}
+.find-build {
+  margin-left:auto; display:flex; align-items:center; gap:9px;
+  padding:0 12px; min-height:39px; border:1px solid #6b5855;
+  border-radius:22px; background:#33272788; color:#e4cec3;
+}
+.find-build input {
+  width:112px; min-width:0; background:transparent; color:inherit;
+  font:inherit; font-size:13px; padding:7px 0; border:0; outline:0;
+}
+.find-build input::placeholder { color:#cbafaa; }
+.find-build:focus-within { outline:2px solid #e2b9a9; outline-offset:3px; }
+#matches:not(:empty) { color:#d6bcb0; font-size:13px; padding-bottom:16px; }
+#projects article[hidden] { display:none; }
+#projects .project-card:first-child .project-thumb {
+  background:radial-gradient(ellipse at 50% 120%,#5b586d,#1d2537 72%)!important;
+}
+#projects .project-card:first-child .project-thumb::after { border-color:#a1b8db; }
+#projects .project-card:first-child .cover-icon { color:#bed7fa; }
+@media (max-width:900px) {
+  .find-build { margin-left:0; }
+  .find-build input { font-size:16px; width:145px; }
+  .navlinks { display:none; }
+  .mobile-menu { display:inline-flex; }
+}
+@media (max-width:580px) {
+  .find-build { flex:1 0 100%; box-sizing:border-box; }
+  .find-build input { flex:1; }
+  .filters { gap:6px; }
+  .filters button { padding:8px 10px; min-height:42px; }
+  nav .pill { padding:7px 10px; }
+  nav .brand { font-size:22px; }
+}
+@media (max-width:375px) {
+  nav .pill:not(.mobile-menu) { display:none; }
+  .filters button { flex:1 1 40%; }
+}
+@keyframes settle-photo {
+  from { opacity:.15; translate:0 26px; rotate:9deg; }
+  68% { translate:0 -4px; rotate:-2deg; }
+}
+@keyframes sweep-photo { to { translate:110% 0; } }
+@keyframes open-screen {
+  from { transform:perspective(1100px) rotateX(-57deg) scale(.9); opacity:.55; }
+  to { transform:perspective(1100px) rotateX(0); opacity:1; }
+}
+@keyframes reveal-ink { from { opacity:.05; translate:0 14px; filter:blur(4px); } }
+@media(prefers-reduced-motion:no-preference) {
+  body > nav { transition:box-shadow .35s, background-color .35s; }
+  body > nav.compact { box-shadow:0 12px 35px #0f070747; background:#211516eb; }
+  .navlinks a, .filter, .find-build input, .tab, .action {
+    transition:width .38s cubic-bezier(.16,.82,.22,1.2), scale .25s, translate .28s, background-color .2s;
+  }
+  .filter:active, .btn:active, .action:active { scale:.95; }
+  .orb { animation:settle-photo .92s cubic-bezier(.18,.76,.25,1) backwards;
+    transition:transform .42s cubic-bezier(.18,.76,.25,1);
+    transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) rotateZ(3deg); }
+  .orb::after { animation:sweep-photo 1.3s .38s ease-out; }
+  .float-tag { animation:reveal-ink .6s .4s backwards; backdrop-filter:blur(12px); background:#261919de; }
+  .tag2 { animation-delay:.54s; } .tag3 { animation-delay:.66s; }
+  .showcase .browser { transform-origin:50% 100%; }
+  .visible .showcase .browser { animation:open-screen .85s cubic-bezier(.15,.72,.22,1) backwards; }
+  @supports (animation-timeline:view()) {
+    .visible .showcase .browser { animation:open-screen linear both; animation-timeline:view(); animation-range:entry 0% entry 95%; }
+  }
+  header #title, header .intro, .mock, .panel { animation:reveal-ink .54s cubic-bezier(.2,.76,.23,1) backwards; }
+  header .intro, .panel:nth-child(2) { animation-delay:.08s; }
+  .mock, .panel:nth-child(3n) { animation-delay:.16s; }
+  @media(min-width:901px) { .find-build input:focus { width:210px; } }
+  @media(hover:hover) and (pointer:fine) {
+    .navlinks a:hover, .tab:hover, .action:hover { scale:1.08; translate:0 -2px; }
+    .navlinks a:has(+ a:hover), .navlinks a:hover + a { scale:1.03; }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { transition:none!important; animation:none!important; }
+  .caret { display:none; }
+}
