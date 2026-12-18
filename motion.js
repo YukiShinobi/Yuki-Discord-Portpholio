@@ -114,6 +114,14 @@
   }
   for (const button of buttons) {
     button.addEventListener('click', () => {
+      if (button.dataset.filter === selected) return;
+      if (!reduced.matches) {
+        const old = buttons.find(item => item.dataset.filter === selected).getBoundingClientRect();
+        const next = button.getBoundingClientRect();
+        button.style.setProperty('--tab-x', old.left + (old.width - next.width) / 2 - next.left + 'px');
+        button.style.setProperty('--tab-y', old.top - next.top + 'px');
+        button.style.setProperty('--tab-size', String(old.width / Math.max(1, next.width)));
+      }
       selected = button.dataset.filter;
       showMatches();
     });
