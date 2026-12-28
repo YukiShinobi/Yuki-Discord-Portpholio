@@ -34,3 +34,7 @@ Built by [YukiShinobi](https://github.com/YukiShinobi). For business/community s
 ---
 
 *Updated: October 2026. Documentation-only update; no application code or deployment settings changed.*
+
+## View the portfolio locally
+
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open http://127.0.0.1:8000. The [landing page](index.html), [project detail template](project.html), [portfolio data and navigation](portfolio.js), and [sorting visualizer](sorter/) are static source. Open a project detail and return to the index at desktop and phone widths. These are reproduction steps; the documentation review did not verify a hosted site or live Discord permissions.
